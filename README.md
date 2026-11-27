@@ -96,31 +96,7 @@ Job seekers often maintain one generic resume and send it everywhere. Ceev solve
 
 ## Architecture
 
-```text
-[ React + TypeScript + Vite SPA ]
-        │  Hosted on Amazon S3 + Amazon CloudFront (HTTPS)
-        │
-        ├──► Auth: Amazon Cognito (JWT Access / ID Tokens)
-        │
-        └──► API: Amazon API Gateway (HTTP API + Cognito JWT Authorizer)
-                    │
-                    ├── POST /upload-url ──────► Lambda (generate_upload_url) ──► Presigned URL
-                    │                                                                  │
-                    │                                              Direct PUT (PDF/DOCX)▼
-                    │                                                      Amazon S3 (Uploads)
-                    │                                                                  │
-                    │                                                        S3 Event Trigger
-                    │                                                                  ▼
-                    │                                                       Lambda (parse_cv)
-                    │                                                      ├──► Amazon Bedrock
-                    │                                                      └──► Amazon DynamoDB
-                    │
-                    ├── GET/PUT /profile ──────► Lambda (profile sync) ────────► Amazon DynamoDB
-                    │
-                    ├── POST /tailor ──────────► Lambda (tailor_cv) ───────────► Amazon Bedrock + DynamoDB
-                    │
-                    └── POST /interview-prep ──► Lambda (interview_prep) ──────► Amazon Bedrock + DynamoDB
-```
+![Ceev Diagram](ceev-github-upload/src/assets%2Fimages/Ceev-Diagram.png)
 
 ### Design Principles
 - **Serverless and event-driven**: no servers to manage; compute runs only when needed.
