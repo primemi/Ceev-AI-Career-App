@@ -1,0 +1,6 @@
+{
+  "name": "Calibre",
+  "description": "AI-powered CV parsing, career intelligence, and ATS analysis platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
